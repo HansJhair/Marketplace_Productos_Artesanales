@@ -301,3 +301,23 @@ tr:nth-child(even) {
         font-size: 28px;
     }
 }
+.access-denied {
+    max-width: 650px;
+    margin: 70px auto;
+    text-align: center;
+    padding: 45px;
+}
+
+.access-denied h1 {
+    color: #A52626;
+    margin-bottom: 20px;
+}
+
+.access-denied h2 {
+    margin-bottom: 15px;
+}
+
+.access-denied p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
