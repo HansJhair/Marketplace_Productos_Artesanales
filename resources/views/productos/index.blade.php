@@ -12,7 +12,6 @@
             <h1>Mis productos</h1>
             <p>Registra y administra tus productos artesanales</p>
         </div>
-        <div class="productos-icono">✦</div>
     </div>
 
     @if(session('success'))
@@ -35,7 +34,6 @@
                 <h2>Registrar producto artesanal</h2>
                 <p>Completa los datos para publicar un nuevo producto</p>
             </div>
-            <span class="producto-card-icon">＋</span>
         </div>
 
         <form method="POST" action="{{ route('artesano.productos.store') }}">
@@ -66,7 +64,6 @@
             </div>
 
             <div class="producto-form-footer">
-                <span>✦ Comparte el trabajo de tus manos</span>
                 <button type="submit" class="producto-btn">Registrar producto</button>
             </div>
         </form>
