@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProductoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,9 +24,13 @@ Route::middleware(['auth', 'rol:artesano'])->group(function () {
     Route::get('/artesano/dashboard', [DashboardController::class, 'artesano'])
         ->name('artesano.dashboard');
 
-    Route::post('/artesano/productos', [DashboardController::class, 'guardarProducto'])
-        ->name('artesano.productos.guardar');
+    Route::get('/artesano/productos', [ProductoController::class, 'index'])
+        ->name('artesano.productos.index');
+
+    Route::post('/artesano/productos', [ProductoController::class, 'store'])
+        ->name('artesano.productos.store');
 });
+
 
 Route::middleware(['auth', 'rol:comprador'])->group(function () {
     Route::get('/comprador/dashboard', [DashboardController::class, 'comprador'])
@@ -33,6 +38,9 @@ Route::middleware(['auth', 'rol:comprador'])->group(function () {
 
     Route::post('/comprador/solicitudes', [DashboardController::class, 'guardarSolicitud'])
         ->name('comprador.solicitudes.guardar');
+
+    Route::get('/comprador/mis-solicitudes', [DashboardController::class, 'misSolicitudes'])
+        ->name('comprador.solicitudes.index');
 });
 
 require __DIR__.'/auth.php';
