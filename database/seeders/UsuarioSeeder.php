@@ -26,7 +26,7 @@ class UsuarioSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'artesano@marketplace.com'],
             [
-                'name' => 'Artesano',
+                'name' => 'Hans',
                 'password' => Hash::make('12345678'),
                 'rol' => 'artesano',
             ]
