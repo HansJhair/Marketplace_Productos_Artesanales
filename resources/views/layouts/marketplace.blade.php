@@ -25,10 +25,11 @@
                         <a href="{{ route('admin.dashboard') }}">Usuarios</a>
                     @elseif(auth()->user()->rol === 'artesano')
                         <a href="{{ route('artesano.dashboard') }}">Panel</a>
-                        <a href="{{ route('artesano.dashboard') }}">Mis productos</a>
+                        <a href="{{ route('artesano.productos.index') }}">Mis productos</a>
                     @elseif(auth()->user()->rol === 'comprador')
                         <a href="{{ route('comprador.dashboard') }}">Panel</a>
                         <a href="{{ route('comprador.dashboard') }}">Catálogo</a>
+                        <a href="{{ route('comprador.solicitudes.index') }}">Mis solicitudes</a>
                     @endif
 
                     <span class="user-name">{{ auth()->user()->name }}</span>
@@ -43,12 +44,6 @@
     </header>
 
     <main class="container main-content">
-        @if(session('success'))
-            <div class="alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
         @yield('content')
     </main>
 

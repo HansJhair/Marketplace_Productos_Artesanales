@@ -321,3 +321,272 @@ tr:nth-child(even) {
     margin-bottom: 25px;
     line-height: 1.6;
 }
+
+.productos-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.productos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.productos-etiqueta {
+    color: #9b7043;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.productos-header h1 {
+    color: #302820;
+    font-size: 32px;
+    margin: 8px 0;
+    font-weight: 800;
+}
+
+.productos-header p,
+.producto-card-header p {
+    color: #81776d;
+    margin: 0;
+}
+
+.productos-icono {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #eadcc9;
+    color: #6d3f2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.producto-card {
+    background: #fff;
+    border: 1px solid #eadfd2;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(48, 40, 32, 0.05);
+}
+
+.producto-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.producto-card-header h2 {
+    color: #302820;
+    font-size: 21px;
+    margin: 0 0 7px;
+    font-weight: 750;
+}
+
+.producto-card-icon {
+    background: #f5ead9;
+    color: #6d3f2a;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.producto-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.producto-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.producto-field-full {
+    grid-column: 1 / -1;
+}
+
+.producto-field label {
+    color: #44372e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.producto-field input,
+.producto-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ded3c7;
+    border-radius: 9px;
+    background: #fdfcfb;
+    color: #302820;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.producto-field input:focus,
+.producto-field textarea:focus {
+    border-color: #9b7043;
+    box-shadow: 0 0 0 3px rgba(155, 112, 67, 0.12);
+}
+
+.producto-field textarea {
+    resize: vertical;
+}
+
+.producto-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee6dd;
+}
+
+.producto-form-footer span {
+    color: #8b7969;
+    font-size: 13px;
+}
+
+.producto-btn {
+    background: #6d3f2a;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 23px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.producto-btn:hover {
+    background: #4e2c1d;
+    transform: translateY(-2px);
+}
+
+.producto-count {
+    background: #f5ead9;
+    color: #6d3f2a;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.productos-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.productos-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.productos-table th {
+    background: #f8f4ee;
+    color: #6d3f2a;
+    padding: 15px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.productos-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #eee8e0;
+    color: #62574e;
+    font-size: 13px;
+}
+
+.productos-table td strong {
+    color: #302820;
+}
+
+.producto-precio {
+    color: #477a5b !important;
+    font-weight: 800;
+}
+
+.producto-estado {
+    display: inline-block;
+    background: #e7f2e8;
+    color: #477a5b;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.productos-vacio {
+    text-align: center;
+    padding: 30px !important;
+}
+
+.alert-success {
+    background: #e7f2e8;
+    color: #356b43;
+    border: 1px solid #c8e2cc;
+    border-radius: 9px;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+}
+
+.alert-error {
+    background: #fff0ed;
+    color: #a33b2d;
+    border: 1px solid #f2c9c2;
+    border-radius: 9px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+}
+
+.alert-error p {
+    margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+    .productos-container {
+        padding: 0 12px;
+    }
+
+    .productos-header h1 {
+        font-size: 25px;
+    }
+
+    .producto-card {
+        padding: 18px;
+    }
+
+    .producto-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-field-full {
+        grid-column: auto;
+    }
+
+    .producto-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .producto-btn {
+        width: 100%;
+    }
+}

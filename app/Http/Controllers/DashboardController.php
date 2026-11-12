@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Producto;
+use App\Models\Solicitud;
 
 class DashboardController extends Controller
 {
@@ -24,9 +26,21 @@ class DashboardController extends Controller
     public function admin()
     {
         $usuarios = [
-            ['nombre' => 'Administrador', 'correo' => 'admin@marketplace.com', 'rol' => 'Administrador'],
-            ['nombre' => 'Artesano', 'correo' => 'artesano@marketplace.com', 'rol' => 'Artesano'],
-            ['nombre' => 'Comprador', 'correo' => 'comprador@marketplace.com', 'rol' => 'Comprador']
+            [
+                'nombre' => 'Administrador',
+                'correo' => 'admin@marketplace.com',
+                'rol' => 'Administrador'
+            ],
+            [
+                'nombre' => 'Artesano',
+                'correo' => 'artesano@marketplace.com',
+                'rol' => 'Artesano'
+            ],
+            [
+                'nombre' => 'Comprador',
+                'correo' => 'comprador@marketplace.com',
+                'rol' => 'Comprador'
+            ]
         ];
 
         return view('dashboard.admin', compact('usuarios'));
@@ -35,9 +49,24 @@ class DashboardController extends Controller
     public function artesano()
     {
         $productos = [
-            ['nombre' => 'Cerámica decorativa', 'categoria' => 'Cerámica', 'precio' => 45.00, 'estado' => 'Disponible'],
-            ['nombre' => 'Tejido artesanal', 'categoria' => 'Textiles', 'precio' => 60.00, 'estado' => 'Disponible'],
-            ['nombre' => 'Canasta tradicional', 'categoria' => 'Fibra natural', 'precio' => 35.00, 'estado' => 'En revisión']
+            [
+                'nombre' => 'Cerámica decorativa',
+                'categoria' => 'Cerámica',
+                'precio' => 45.00,
+                'estado' => 'Disponible'
+            ],
+            [
+                'nombre' => 'Tejido artesanal',
+                'categoria' => 'Textiles',
+                'precio' => 60.00,
+                'estado' => 'Disponible'
+            ],
+            [
+                'nombre' => 'Canasta tradicional',
+                'categoria' => 'Fibra natural',
+                'precio' => 35.00,
+                'estado' => 'En revisión'
+            ]
         ];
 
         return view('dashboard.artesano', compact('productos'));
@@ -45,11 +74,9 @@ class DashboardController extends Controller
 
     public function comprador()
     {
-        $productos = [
-            ['nombre' => 'Cerámica decorativa', 'artesano' => 'Artesano local', 'precio' => 45.00],
-            ['nombre' => 'Tejido artesanal', 'artesano' => 'Artesano local', 'precio' => 60.00],
-            ['nombre' => 'Canasta tradicional', 'artesano' => 'Artesano local', 'precio' => 35.00]
-        ];
+        $productos = Producto::with('usuario')
+            ->where('estado', 'Disponible')
+            ->get();
 
         return view('dashboard.comprador', compact('productos'));
     }
@@ -62,7 +89,10 @@ class DashboardController extends Controller
             'rol' => 'required|in:administrador,artesano,comprador'
         ]);
 
-        return back()->with('success', 'Datos del usuario validados correctamente. Esta versión de prueba no guarda información.');
+        return back()->with(
+            'success',
+            'Datos del usuario validados correctamente. Esta versión de prueba no guarda información.'
+        );
     }
 
     public function guardarProducto(Request $request)
@@ -74,17 +104,39 @@ class DashboardController extends Controller
             'descripcion' => 'required|string|max:500'
         ]);
 
-        return back()->with('success', 'Datos del producto validados correctamente. Esta versión de prueba no guarda información.');
+        return back()->with(
+            'success',
+            'Datos del producto validados correctamente. Esta versión de prueba no guarda información.'
+        );
     }
 
     public function guardarSolicitud(Request $request)
     {
         $request->validate([
-            'producto' => 'required|string|max:100',
+            'producto_id' => 'required|exists:productos,id',
             'cantidad' => 'required|integer|min:1',
             'mensaje' => 'nullable|string|max:300'
         ]);
 
-        return back()->with('success', 'Solicitud validada correctamente. Esta versión de prueba no guarda información.');
+        Solicitud::create([
+            'user_id' => auth()->id(),
+            'producto_id' => $request->producto_id,
+            'cantidad' => $request->cantidad,
+            'mensaje' => $request->mensaje,
+            'estado' => 'Pendiente'
+        ]);
+
+        return back()->with('success', 'Solicitud enviada correctamente');
     }
+
+    public function misSolicitudes()
+    {
+        $solicitudes = Solicitud::with('producto')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('dashboard.solicitudes', compact('solicitudes'));
+    }
+
 }

@@ -10,7 +10,7 @@
 <div class="panel">
     <h2>Registrar producto artesanal</h2>
 
-    <form method="POST" action="{{ route('artesano.productos.guardar') }}">
+    <form method="POST" action="{{ route('artesano.productos.store') }}">
         @csrf
 
         <div class="form-group">
