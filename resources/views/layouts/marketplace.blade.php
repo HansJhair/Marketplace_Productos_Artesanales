@@ -26,6 +26,7 @@
                     @elseif(auth()->user()->rol === 'artesano')
                         <a href="{{ route('artesano.dashboard') }}">Panel</a>
                         <a href="{{ route('artesano.productos.index') }}">Mis productos</a>
+                        <a href="{{ route('artesano.solicitudes.index') }}">Solicitudes recibidas</a>
                     @elseif(auth()->user()->rol === 'comprador')
                         <a href="{{ route('comprador.dashboard') }}">Panel</a>
                         <a href="{{ route('comprador.dashboard') }}">Catálogo</a>
