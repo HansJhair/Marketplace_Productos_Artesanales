@@ -46,7 +46,7 @@
 </div>
 
 <div class="panel">
-    <h2>Mis productos de ejemplo</h2>
+    <h2>Mis productos registrados</h2>
 
     <table>
         <thead>
@@ -58,14 +58,18 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($productos as $producto)
+            @forelse($productos as $producto)
                 <tr>
-                    <td>{{ $producto['nombre'] }}</td>
-                    <td>{{ $producto['categoria'] }}</td>
-                    <td>S/ {{ number_format($producto['precio'], 2) }}</td>
-                    <td>{{ $producto['estado'] }}</td>
+                    <td>{{ $producto->nombre }}</td>
+                    <td>{{ $producto->categoria }}</td>
+                    <td>S/ {{ number_format($producto->precio, 2) }}</td>
+                    <td>{{ $producto->estado }}</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="4">Todavía no tienes productos registrados</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 </div>
