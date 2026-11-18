@@ -20,6 +20,12 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="alert-error">
+            {{ session('error') }}
+        </div>
+    @endif
+
     @if($errors->any())
         <div class="alert-error">
             @foreach($errors->all() as $error)
@@ -87,6 +93,7 @@
                         <th>Precio</th>
                         <th>Descripción</th>
                         <th>Estado</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -97,10 +104,26 @@
                             <td class="producto-precio">S/ {{ number_format($producto->precio, 2) }}</td>
                             <td>{{ $producto->descripcion }}</td>
                             <td><span class="producto-estado">{{ $producto->estado }}</span></td>
+                            <td>
+                                <div class="producto-form-footer">
+                                    <a href="{{ route('artesano.productos.edit', $producto->id) }}" class="producto-btn">
+                                        Editar
+                                    </a>
+
+                                    <form method="POST" action="{{ route('artesano.productos.destroy', $producto->id) }}" onsubmit="return confirm('¿Estás seguro de eliminar este producto?')">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="producto-btn">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="productos-vacio">Todavía no tienes productos registrados</td>
+                            <td colspan="6" class="productos-vacio">Todavía no tienes productos registrados</td>
                         </tr>
                     @endforelse
                 </tbody>
