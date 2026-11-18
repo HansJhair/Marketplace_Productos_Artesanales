@@ -2,7 +2,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Producto;
 use App\Models\Solicitud;
@@ -33,7 +32,9 @@ class DashboardController extends Controller
 
     public function artesano()
     {
-        $productos = Producto::where('user_id', auth()->id())->get();
+        $productos = Producto::where('user_id', auth()->id())
+            ->latest()
+            ->get();
 
         return view('dashboard.artesano', compact('productos'));
     }

@@ -46,7 +46,6 @@
             @csrf
 
             <div class="producto-form-grid">
-
                 <div class="producto-field">
                     <label>Nombre del producto</label>
                     <input type="text" name="nombre" value="{{ old('nombre') }}" placeholder="Ej. Cerámica artesanal" required>
@@ -66,7 +65,6 @@
                     <label>Descripción</label>
                     <textarea name="descripcion" rows="4" placeholder="Describe las características de tu producto..." required>{{ old('descripcion') }}</textarea>
                 </div>
-
             </div>
 
             <div class="producto-form-footer">
@@ -96,6 +94,7 @@
                         <th>Acciones</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     @forelse($productos as $producto)
                         <tr>
@@ -103,18 +102,27 @@
                             <td>{{ $producto->categoria }}</td>
                             <td class="producto-precio">S/ {{ number_format($producto->precio, 2) }}</td>
                             <td>{{ $producto->descripcion }}</td>
-                            <td><span class="producto-estado">{{ $producto->estado }}</span></td>
                             <td>
-                                <div class="producto-form-footer">
-                                    <a href="{{ route('artesano.productos.edit', $producto->id) }}" class="producto-btn">
+                                <span class="producto-estado">{{ $producto->estado }}</span>
+                            </td>
+                            <td>
+                                <div class="producto-acciones">
+                                    <a
+                                        href="{{ route('artesano.productos.edit', $producto->id) }}"
+                                        class="producto-btn-editar"
+                                    >
                                         Editar
                                     </a>
 
-                                    <form method="POST" action="{{ route('artesano.productos.destroy', $producto->id) }}" onsubmit="return confirm('¿Estás seguro de eliminar este producto?')">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('artesano.productos.destroy', $producto->id) }}"
+                                        onsubmit="return confirm('¿Estás seguro de eliminar este producto?')"
+                                    >
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="producto-btn">
+                                        <button type="submit" class="producto-btn-eliminar">
                                             Eliminar
                                         </button>
                                     </form>
@@ -123,7 +131,9 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="productos-vacio">Todavía no tienes productos registrados</td>
+                            <td colspan="6" class="productos-vacio">
+                                Todavía no tienes productos registrados
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>

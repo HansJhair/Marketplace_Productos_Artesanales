@@ -28,7 +28,8 @@ class ProductoController extends Controller
             'nombre' => $request->nombre,
             'categoria' => $request->categoria,
             'precio' => $request->precio,
-            'descripcion' => $request->descripcion
+            'descripcion' => $request->descripcion,
+            'estado' => 'Disponible'
         ]);
 
         return back()->with('success', 'Producto registrado correctamente');
@@ -71,8 +72,10 @@ class ProductoController extends Controller
             ->findOrFail($id);
 
         if ($producto->solicitudes()->exists()) {
-            return back()->with('error',
-                'No puedes eliminar este producto porque tiene solicitudes registradas');
+            return back()->with(
+                'error',
+                'No puedes eliminar este producto porque tiene solicitudes registradas'
+            );
         }
 
         $producto->delete();

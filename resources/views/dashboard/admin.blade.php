@@ -49,7 +49,7 @@
 
                 <div class="producto-field">
                     <label>Nombre completo</label>
-                    <input type="text" name="nombre" value="{{ old('nombre') }}" required>
+                    <input type="text" name="nombre" value="{{ old('nombre') }}" maxlength="255" required>
                 </div>
 
                 <div class="producto-field">
@@ -66,9 +66,9 @@
                     <label>Tipo de usuario</label>
                     <select name="rol" required>
                         <option value="">Seleccionar rol</option>
-                        <option value="administrador">Administrador</option>
-                        <option value="artesano">Artesano</option>
-                        <option value="comprador">Comprador</option>
+                        <option value="administrador" {{ old('rol') == 'administrador' ? 'selected' : '' }}>Administrador</option>
+                        <option value="artesano" {{ old('rol') == 'artesano' ? 'selected' : '' }}>Artesano</option>
+                        <option value="comprador" {{ old('rol') == 'comprador' ? 'selected' : '' }}>Comprador</option>
                     </select>
                 </div>
 

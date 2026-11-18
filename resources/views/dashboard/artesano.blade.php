@@ -15,22 +15,22 @@
 
         <div class="form-group">
             <label>Nombre del producto</label>
-            <input type="text" name="nombre" value="{{ old('nombre') }}">
+            <input type="text" name="nombre" value="{{ old('nombre') }}" required>
         </div>
 
         <div class="form-group">
             <label>Categoría</label>
-            <input type="text" name="categoria" value="{{ old('categoria') }}">
+            <input type="text" name="categoria" value="{{ old('categoria') }}" required>
         </div>
 
         <div class="form-group">
             <label>Precio (S/)</label>
-            <input type="number" step="0.01" name="precio" value="{{ old('precio') }}">
+            <input type="number" step="0.01" min="0.01" name="precio" value="{{ old('precio') }}" required>
         </div>
 
         <div class="form-group">
             <label>Descripción</label>
-            <textarea name="descripcion">{{ old('descripcion') }}</textarea>
+            <textarea name="descripcion" required>{{ old('descripcion') }}</textarea>
         </div>
 
         @if($errors->any())
@@ -41,7 +41,7 @@
             </ul>
         @endif
 
-        <button class="btn" type="submit">Validar producto</button>
+        <button class="btn" type="submit">Registrar producto</button>
     </form>
 </div>
 
@@ -57,6 +57,7 @@
                 <th>Estado</th>
             </tr>
         </thead>
+
         <tbody>
             @forelse($productos as $producto)
                 <tr>
