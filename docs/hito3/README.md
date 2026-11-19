@@ -10,7 +10,7 @@ El administrador puede gestionar usuarios y roles. El artesano puede registrar y
 
 En esta carpeta se encuentran la bitacora, las pruebas, los errores corregidos y el plan de trabajo.
 
-El informe completo esta en el documento Word que acompana esta entrega.
+El informe completo esta en el documento Word que acompaña esta entrega.
 
 Repositorio del proyecto:
 https://github.com/HansJhair/Marketplace_Productos_Artesanales

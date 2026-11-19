@@ -27,5 +27,3 @@ Git
 El historial fue revisado. Se identificaron siete commits posteriores al Hito 2 en tres fechas. La guia solicita diez commits en cuatro fechas distintas, por lo que este punto todavia debe revisarse.
 
 Publicacion
-
-Falta comprobar que el informe, las capturas y esta documentacion esten guardados en el repositorio remoto.
